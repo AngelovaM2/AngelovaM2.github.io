@@ -97,6 +97,16 @@ figcaption{font-size:13px;color:var(--muted)}
 .tall{max-width:300px;margin:0 auto;background:#111}
 .subgame{margin-top:28px;padding-top:24px;border-top:1px dashed var(--rule)}
 .subgame h4{font:600 20px/1.2 var(--serif);color:var(--ink);margin:0 0 4px}
+.chain{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:4px 0 6px}
+.chain .step{flex:1 1 120px;min-width:0;background:var(--blush);border:1px solid var(--rule);border-radius:8px;padding:12px 10px}
+.chain .step b{display:block;font:600 13px/1.2 var(--sans);color:var(--accent);margin-bottom:4px}
+.chain .step span{font-size:12.5px;color:var(--muted);line-height:1.35}
+.chain .step.mine{background:var(--tag);border-color:var(--accent)}
+.chain .step.mine b::after{content:" ●";color:var(--accent);font-size:11px;vertical-align:middle}
+.chainkey{font-size:12.5px;color:var(--muted);margin:0 0 18px}
+.chainkey b{color:var(--accent)}
+.stack-list{columns:2;column-gap:28px}
+@media(max-width:560px){.stack-list{columns:1}} 
 
 /* experience */
 .exp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
@@ -189,6 +199,7 @@ dialog button{position:fixed;top:14px;right:18px;min-width:44px;min-height:44px;
     <b>PROJECTS</b>
     <ul>
      <li><a href="#digital-twin">Digital twin back end</a></li>
+     <li><a href="#security">Security &amp; cryptography</a></li>
      <li><a href="#blind-spot">Blind-spot warning device</a></li>
      <li><a href="#sorting-robot">Sorting robot simulation</a></li>
      <li><a href="#games">Unity games in C#</a></li>
@@ -209,6 +220,7 @@ dialog button{position:fixed;top:14px;right:18px;min-width:44px;min-height:44px;
   <div>
    <p>Hi, I am Mariana. I graduated in Computer Science and Engineering at Eindhoven University of Technology in 2025, and the projects I enjoyed the most were always the ones where my code had to work with something real: a GPS module and a LiDAR sensor on a bicycle, a robot arm pushing discs off a conveyor belt, or a message broker receiving live temperature readings from a building.</p>
    <p>Next to that, I really like building the part that people actually see and use. That is how I ended up designing app screens in Figma, building them in Android Studio and making menus, puzzles and UI in Unity. During my studies I also worked as a technician at Prodrive Technologies, assembling and testing electronics, so I know how much precision and good testing matter once a product leaves the desk.</p>
+   <p>I'm also drawn to how systems hold up under pressure. In my security courses I learned how networks and encryption are attacked and defended, from running real attacks against a camera in a lab to the cryptography that keeps everyday communication safe.</p>  
    <p>On this page you can find the projects I am proudest of and, most importantly, what my part in each of them was.</p>
   </div>
   <dl class="facts">
@@ -223,6 +235,7 @@ dialog button{position:fixed;top:14px;right:18px;min-width:44px;min-height:44px;
   <div class="skill"><b>Hardware and embedded</b><span>Arduino, Raspberry Pi, ESP32, UART, I2C, sensors, soldering</span></div>
   <div class="skill"><b>Back end and tools</b><span>FastAPI, PostgreSQL, MQTT, Docker, pytest, Git, Linux</span></div>
   <div class="skill"><b>Interfaces and design</b><span>Unity UI, Android XML layouts, Figma, Aseprite, Blender, Webots</span></div>
+  <div class="skill"><b>Security and networking</b><span>Nmap, Wireshark, Scapy, network attacks, cryptography, Linux VMs</span></div>
  </div>
 </section>
 
@@ -230,6 +243,7 @@ dialog button{position:fixed;top:14px;right:18px;min-width:44px;min-height:44px;
  <h2 id="projects-h">Projects</h2>
  <ul class="pnav">
   <li><a href="#digital-twin">Digital twin back end</a></li>
+  <li><a href="#security">Security &amp; cryptography</a></li>
   <li><a href="#blind-spot">Blind-spot warning device</a></li>
   <li><a href="#sorting-robot">Sorting robot simulation</a></li>
   <li><a href="#games">Unity games in C#</a></li>
@@ -264,6 +278,42 @@ dialog button{position:fixed;top:14px;right:18px;min-width:44px;min-height:44px;
      <button data-full="assets/media/digital-twin-architecture.webp" data-cap="System architecture: physical layer, message broker and web server, data layer and visualisers"><img src="assets/media/digital-twin-architecture.webp" alt="Architecture diagram of the digital twin platform" loading="lazy"></button>
      <button data-full="assets/media/digital-twin-mqtt-explorer-docker.webp" data-cap="MQTT Explorer next to the API container logs in Docker Desktop"><img src="assets/media/digital-twin-mqtt-explorer-docker.webp" alt="MQTT Explorer and Docker Desktop logs" loading="lazy"></button>
     </div>
+   </div>
+  </div>
+ </article>
+
+ <!-- ===== Security & cryptography ===== -->
+ <article class="project" id="security">
+  <h3>Offensive security &amp; cryptography</h3>
+  <p class="meta">Lab on Offensive Security &amp; Introduction to Cryptology · TU/e · 2024</p>
+  <ul class="tags"><li>Network security</li><li>Nmap</li><li>Wireshark</li><li>Scapy</li><li>Python</li><li>Linux VMs</li><li>Cryptography</li></ul>
+  <div class="pbody">
+   <div>
+    <h4 style="margin-top:0">Lab on Offensive Security</h4>
+    <p>A hands-on course in how real attacks work, so you can defend against them. In a team of four, we had to compromise an Axis IP camera on an isolated lab network, from finding it on the network all the way to replacing its video feed. We worked against our own equipment with a made-up "victim" profile, inside the controlled environment the course provides.</p>
+    <p>The full chain we worked through, and the parts I focused on:</p>
+    <div class="chain" role="list" aria-label="Attack chain">
+     <div class="step mine" role="listitem"><b>Reconnaissance</b><span>Found the camera with an Nmap RTSP scan and identified it in Wireshark</span></div>
+     <div class="step mine" role="listitem"><b>Access</b><span>Logged into the web interface, pulled the RTSP URL and viewed the feed in VLC</span></div>
+     <div class="step" role="listitem"><b>Brute force &amp; phishing</b><span>Custom Python wordlist against the MD5 login, plus an evil-twin reset page</span></div>
+     <div class="step" role="listitem"><b>Denial of service</b><span>Slowloris held the camera's few connection slots open and blocked new users</span></div>
+     <div class="step mine" role="listitem"><b>MITM feed swap</b><span>ARP spoofing and an RTSP streaming server to replace the live video</span></div>
+    </div>
+    <p class="chainkey"><b>●</b> marks the parts I worked on. I handled finding and identifying the camera, getting access to its feed, and the Man-in-the-Middle attack to replace it, where I built the RTSP-server streaming approach.</p>
+    <p>We successfully ran the denial-of-service and IP-spoofing attacks. The full feed replacement worked on our own machine but not on the victim's, because Scapy was too slow to keep up with the camera's frame rate. Figuring out why, and being honest about what didn't work, was one of the most useful parts.</p>
+    <p class="note">Out of respect for the course and my teammates, the attack scripts and report stay private. </p>
+   </div>
+   <div>
+    <h4 style="margin-top:0">Introduction to Cryptology</h4>
+    <p>A course on how encryption actually works and where it breaks. It went from classical ciphers through to the systems used today, with written and programming homework along the way.</p>
+    <ul class="stack-list">
+     <li>Symmetric crypto: stream and block ciphers, DES, modes of operation</li>
+     <li>Hash functions and MACs (HMAC), and why MD5 and SHA-1 are broken</li>
+     <li>Public-key crypto: RSA (and why it needs padding), Diffie-Hellman, ElGamal</li>
+     <li>Digital signatures, secret sharing and elliptic curves</li>
+     <li>Real attacks on broken standards, like RC4 and the GSM ciphers</li>
+    </ul>
+    <p>Together these two courses gave me a feel for both sides: how systems are attacked, and how they're built to resist it.</p>
    </div>
   </div>
  </article>
